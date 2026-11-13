@@ -1,0 +1,10 @@
+# Native build. Invoke through `make`, not directly -- the native include paths need
+# ${DJ_ROOT} as an absolute path and only the Makefile knows it.
+-cp src
+-main Main
+-cpp build/cpp
+
+# hxcpp defaults to x86_64 on macOS even on Apple Silicon, which would run the whole audio
+# path under Rosetta. Neither of these is optional on this machine.
+-D HXCPP_M64
+-D HXCPP_ARM64
